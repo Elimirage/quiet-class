@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Тихий класс</title>
+
+<style>
+    /* Монетки, падающие сверху */
+  .falling-coin {
+    position: fixed;
+    top: -50px;
+    width: 40px;
+    height: 40px;
+    background: radial-gradient(circle, #ffe066 0%, #ffca2c 60%, #d4a017 100%);
+    border-radius: 50%;
+    animation: fallCoin 1.5s linear forwards;
+    z-index: 9999;
+  }
+
+  @keyframes fallCoin {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(120vh) rotate(360deg); opacity: 0; }
+  }
+  
+  body {
+    font-family: "Comic Sans MS", sans-serif;
+    background: #f3e8ff; /* светло-фиолетовый */
+    margin: 0;
+    padding: 0;
+    font-size: 22px;
+  }
+
+  header {
+    background: #7a3cff; /* яркий фиолетовый */
+    color: #ffe066;      /* жёлтый */
+    text-align: center;
+    padding: 20px;
+    font-size: 4rem;
+    font-weight: bold;
+    text-shadow: 0 0 8px rgba(255,255,255,0.4);
+  }
+
+  main {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 20px;
+    padding: 20px;
+  }
+
+  section {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(122,60,255,0.2);
+    border: 3px solid #d5b3ff;
+  }
+
+  /* ⭐ Звёздочка */
+  #starMascot svg {
+    width: 260px;
+    display: block;
+    margin: auto;
+    transition: .4s;
+  }
+
+  .star-happy { transform: scale(1.1); }
+  .star-neutral { transform: scale(1); }
+  .star-sad { transform: scale(.9) rotate(-5deg); }
+
+  /* Кнопки */
+  .buttons button {
+    width: 100%;
+    margin: 8px 0;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: #7a3cff; /* фиолетовый */
+    color: #ffe066;      /* жёлтый */
+    font-size: 22px;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+    transition: 0.2s;
+  }
+
+  .buttons button:hover {
+    background: #5d2fcc;
+  }
+
+  /* Монетка */
+  .coin {
+    position: fixed;
+    width: 40px;
+    height: 40px;
+    background: radial-gradient(circle, #ffe066 0%, #ffca2c 60%, #d4a017 100%);
+    border-radius: 50%;
+    animation: fly 1s ease-out forwards;
+    z-index: 9999;
+  }
+
+  @keyframes fly {
+    0% { transform: translateY(0) scale(.3); opacity: 1; }
+    100% { transform: translateY(-180px) scale(.6); opacity: 0; }
+  }
+
+  /* Копилка */
+  .shake { animation: shake .4s; }
+
+  @keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-4px); }
+    50% { transform: translateX(4px); }
+    75% { transform: translateX(-4px); }
+    100% { transform: translateX(0); }
+  }
+
+  /* Ученики */
+  .student {
+    display: flex;
+    justify-content: space-between;
+    background: #f0e1ff; /* светло-фиолетовый */
+    padding: 10px 12px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    border: 2px solid #c8a6ff;
+  }
+
+  .student button {
+    background: #7a3cff;
+    border: none;
+    color: #ffe066;
+    padding: 6px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 20px;
+  }
+</style>
+</head>
+
+<body>
+
+<header>Тихий класс</header>
+
+<main>
+
+  <!-- ⭐ Левая колонка -->
+  <section>
+    <div id="starMascot">
+      <svg viewBox="0 0 200 200">
+        <polygon id="starShape"
+          points="100,10 130,75 190,75 145,115 165,180 100,145 35,180 55,115 10,75 70,75"
+          fill="#ffe066" stroke="#ffca2c" stroke-width="6"/>
+        
+        <circle cx="75" cy="95" r="14" fill="white" stroke="#333" stroke-width="3"/>
+        <circle cx="125" cy="95" r="14" fill="white" stroke="#333" stroke-width="3"/>
+
+        <circle cx="75" cy="95" r="7" fill="#333"/>
+        <circle cx="125" cy="95" r="7" fill="#333"/>
+
+        <path id="starMouth" d="M70 125 Q100 155 130 125"
+          stroke="#333" stroke-width="6" fill="none"/>
+      </svg>
+    </div>
+
+    <div class="buttons">
+      <button id="btnQuiet">Тихо</button>
+      <button id="btnNormal">Немного шумно</button>
+      <button id="btnLoud">Шумно</button>
+    </div>
+  </section>
+
+  <!-- 📘 Средняя колонка -->
+  <section>
+    <h3 style="color:#7a3cff;">Правила</h3>
+    <ul>
+      <li>Слушаем учителя</li>
+      <li>Говорим тихо</li>
+      <li>Поднимаем руку</li>
+      <li>Не перебиваем</li>
+    </ul>
+    <hr>
+
+<h3 style="color:#7a3cff;">Таймер</h3>
+
+<div id="timerBox" style="text-align:center;">
+
+  <!-- Песочные часы -->
+  <div id="hourglass" style="
+    font-size: 80px;
+    margin-bottom: 10px;
+  ">⏳</div>
+
+  <!-- Время -->
+  <div id="timerDisplay" style="
+    font-size: 2.5rem;
+    font-weight: bold;
+    color:#7a3cff;
+    margin-bottom: 15px;
+  ">00:00</div>
+
+  <!-- Кнопки -->
+  <button onclick="addMinutes(5)" style="
+    background:#7a3cff; color:#ffe066;
+    padding:10px 20px; border:none; border-radius:10px;
+    font-size:22px; margin:5px; cursor:pointer;
+  ">+5 минут</button>
+
+  <button onclick="addMinutes(10)" style="
+    background:#7a3cff; color:#ffe066;
+    padding:10px 20px; border:none; border-radius:10px;
+    font-size:22px; margin:5px; cursor:pointer;
+  ">+10 минут</button>
+
+  <button onclick="addMinutes(15)" style="
+    background:#7a3cff; color:#ffe066;
+    padding:10px 20px; border:none; border-radius:10px;
+    font-size:22px; margin:5px; cursor:pointer;
+  ">+15 минут</button>
+
+  <br>
+
+  <button onclick="startTimer()" style="
+    background:#ffe066; color:#7a3cff;
+    padding:10px 20px; border:none; border-radius:10px;
+    font-size:22px; margin-top:10px; cursor:pointer;
+    font-weight:bold;
+  ">Старт</button>
+
+  <button onclick="resetTimer()" style="
+    background:#ff6b6b; color:white;
+    padding:10px 20px; border:none; border-radius:10px;
+    font-size:22px; margin-top:10px; cursor:pointer;
+  ">Сброс</button>
+
+</div>
+
+  </section>
+
+  <!-- 💰 Правая колонка -->
+  <section>
+    <div style="
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:10px;
+">
+  <h3 style="color:#7a3cff; margin:0;">Астрокоины группы:</h3>
+
+  <p id="astroCoins" style="
+    font-size:3rem;
+    color:#7a3cff;
+    margin:0;
+    font-weight:bold;
+  ">0</p>
+</div>
+
+
+    <div id="piggyBank" style="
+      width:90px;height:90px;margin:auto;
+      background:url('https://cdn-icons-png.flaticon.com/512/1369/1369860.png') center/cover no-repeat;">
+    </div>
+
+    <hr>
+
+    <h3 style="color:#7a3cff;">Ученики</h3>
+    <div id="studentsList"></div>
+    <button id="giveGroupCoinsBtn" style="
+  background:#ffe066;
+  color:#7a3cff;
+  border:none;
+  padding:10px 20px;
+  font-size:22px;
+  border-radius:10px;
+  cursor:pointer;
+  margin:10px 0;
+  font-weight:bold;
+">Начислить Астрокоины ученикам</button>
+
+    <button id="addStudentBtn" style="background:#7a3cff; color:#ffe066;">Добавить ученика</button>
+  </section>
+
+</main>
+
+<script>
+/* ⭐ Звёздочка */
+const star = document.querySelector("#starMascot svg");
+const starMouth = document.getElementById("starMouth");
+
+function setStar(mood){
+  star.classList.remove("star-happy","star-neutral","star-sad");
+  if(mood==="happy"){
+    star.classList.add("star-happy");
+    starMouth.setAttribute("d","M70 125 Q100 155 130 125");
+  }
+  if(mood==="neutral"){
+    star.classList.add("star-neutral");
+    starMouth.setAttribute("d","M70 130 Q100 140 130 130");
+  }
+  if(mood==="sad"){
+    star.classList.add("star-sad");
+    starMouth.setAttribute("d","M70 145 Q100 120 130 145");
+  }
+}
+
+/* 💰 Астрокоины */
+let astroCoins = 0;
+function updateCoins(){
+  document.getElementById("astroCoins").textContent = astroCoins;
+}
+
+function coinAnim(btn){
+  const c = document.createElement("div");
+  c.className="coin";
+  const r = btn.getBoundingClientRect();
+  c.style.left = r.left + r.width/2 + "px";
+  c.style.top = r.top + "px";
+  document.body.appendChild(c);
+  setTimeout(()=>c.remove(),1000);
+}
+
+/* 🎚️ Кнопки */
+btnQuiet.onclick = () => {
+  setStar("happy");
+  astroCoins++;
+  updateCoins();
+  coinAnim(btnQuiet);
+
+  // монетопад при тихом классе
+  rainCoins(20); 
+};
+
+
+btnNormal.onclick = () => {
+  setStar("neutral");
+};
+
+btnLoud.onclick = () => {
+  setStar("sad");
+  astroCoins--;
+  updateCoins();
+  piggyBank.classList.add("shake");
+  setTimeout(()=>piggyBank.classList.remove("shake"),400);
+};
+
+/* 👧🧒 Ученики */
+let students = [];
+
+function renderStudents(){
+  const box = document.getElementById("studentsList");
+  box.innerHTML = "";
+  students.forEach((s,i)=>{
+    const div=document.createElement("div");
+    div.className="student";
+    div.innerHTML = `
+  <span>${s.name}</span>
+
+  <div style="display:flex; align-items:center; gap:10px;">
+    <button onclick="changeCoins(${i},-1)">–</button>
+    <span>${s.coins}</span>
+    <button onclick="changeCoins(${i},1)">+</button>
+
+    <span onclick="deleteStudent(${i})" style="
+      color:#7a3cff;
+      font-weight:bold;
+      cursor:pointer;
+      margin-left:10px;
+      font-size:26px;
+      line-height:20px;
+    ">&times;</span>
+  </div>
+`;
+
+    box.appendChild(div);
+  });
+}
+
+function changeCoins(i,delta){
+  students[i].coins = students[i].coins + delta;
+  renderStudents();
+}
+
+addStudentBtn.onclick = () => {
+  const name = prompt("Имя ученика:");
+  if(name){
+    students.push({name, coins:0});
+    renderStudents();
+  }
+};
+
+setStar("happy");
+updateCoins();
+/* 🕒 Таймер */
+let timerSeconds = 0;
+let timerInterval = null;
+
+function updateTimerDisplay() {
+  const m = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
+  const s = String(timerSeconds % 60).padStart(2, "0");
+  document.getElementById("timerDisplay").textContent = `${m}:${s}`;
+}
+
+function addMinutes(min) {
+  timerSeconds += min * 60;
+  updateTimerDisplay();
+}
+
+function startTimer() {
+  if (timerInterval) return;
+
+  timerInterval = setInterval(() => {
+    if (timerSeconds > 0) {
+      timerSeconds--;
+      updateTimerDisplay();
+
+      // Анимация песочных часов
+      const hg = document.getElementById("hourglass");
+      hg.textContent = hg.textContent === "⏳" ? "⌛" : "⏳";
+
+    } else {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      document.getElementById("hourglass").textContent = "⏳";
+    }
+  }, 1000);
+}
+
+function resetTimer() {
+  clearInterval(timerInterval);
+  timerInterval = null;
+  timerSeconds = 0;
+  updateTimerDisplay();
+  document.getElementById("hourglass").textContent = "⏳";
+}
+
+updateTimerDisplay();
+giveGroupCoinsBtn.onclick = () => {
+  if (students.length === 0) return;
+
+  // начисляем монеты всем
+  students.forEach(s => {
+    s.coins += astroCoins;
+  });
+
+  renderStudents();
+
+  // запускаем красивый монетопад
+  rainCoins(30); // можно увеличить до 50–80
+};
+
+function deleteStudent(index) {
+  students.splice(index, 1);
+  renderStudents();
+}
+function rainCoins(amount = 20) {
+  for (let i = 0; i < amount; i++) {
+    const coin = document.createElement("div");
+    coin.className = "falling-coin";
+
+    // случайная позиция по горизонтали
+    coin.style.left = Math.random() * window.innerWidth + "px";
+
+    // случайная задержка старта
+    coin.style.animationDelay = (Math.random() * 0.5) + "s";
+
+    document.body.appendChild(coin);
+
+    // удалить монетку после анимации
+    setTimeout(() => coin.remove(), 2000);
+  }
+}
+
+</script>
+
+</body>
+</html>
